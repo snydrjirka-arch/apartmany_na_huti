@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartmány Na Huti</title>
+  <style>
+    :root {
+      --bg: #f7fbfc;
+      --dark: #172026;
+      --muted: #687782;
+      --glass: rgba(255,255,255,0.68);
+      --line: rgba(125, 210, 225, 0.32);
+      --accent: #63cdda;
+      --accent-dark: #1f8fa3;
+      --sand: #e9dfd0;
+      --shadow: 0 24px 80px rgba(23,32,38,.12);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at top left, rgba(99,205,218,.28), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(233,223,208,.5), transparent 34%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: fixed;
+      inset: 18px 0 auto;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: all;
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,.7);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(23,32,38,.08);
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(99,205,218,.95), rgba(255,255,255,.65));
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 0 22px rgba(255,255,255,.65), 0 8px 24px rgba(31,143,163,.18);
+      transform: rotate(45deg);
+    }
+
+    .nav-links { display: flex; gap: 18px; align-items: center; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta { background: var(--dark); color: white; padding: 10px 16px; border-radius: 999px; }
+
+    .hero {
+      min-height: 100vh;
+      padding: 136px 0 70px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 720px; height: 720px;
+      border: 1px solid var(--line);
+      border-radius: 42px;
+      transform: rotate(45deg);
+      right: -260px; top: 70px;
+      background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(99,205,218,.08));
+      pointer-events: none;
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 48px; align-items: center; position: relative; }
+    .eyebrow { color: var(--accent-dark); font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: 13px; margin-bottom: 18px; }
+    h1 { font-size: clamp(46px, 7vw, 92px); line-height: .92; letter-spacing: -.07em; margin-bottom: 24px; }
+    .hero p { font-size: clamp(18px, 2vw, 23px); color: var(--muted); max-width: 640px; margin-bottom: 34px; }
+
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 22px; border-radius: 999px;
+      font-weight: 760; border: 1px solid rgba(23,32,38,.12);
+      transition: .2s ease;
+    }
+    .btn.primary { background: var(--dark); color: white; box-shadow: 0 16px 40px rgba(23,32,38,.18); }
+    .btn.secondary { background: rgba(255,255,255,.68); backdrop-filter: blur(12px); }
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-card {
+      min-height: 560px;
+      border-radius: 42px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.78)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80') center/cover;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.75);
+      display: flex; align-items: end;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: 22px;
+      border: 1px solid rgba(255,255,255,.72); border-radius: 30px;
+      pointer-events: none;
+    }
+    .floating {
+      position: relative; z-index: 2;
+      width: 100%; padding: 24px;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(18px);
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.75);
+    }
+    .floating strong { display: block; font-size: 22px; margin-bottom: 6px; }
+    .floating span { color: var(--muted); }
+
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(34px, 4.4vw, 58px); letter-spacing: -.05em; line-height: 1; }
+    .section-head p { max-width: 520px; color: var(--muted); font-size: 17px; }
+
+    .story {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: stretch;
+    }
+    .story-box, .feature, .apartment-card, .contact-box {
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(255,255,255,.8);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px rgba(23,32,38,.07);
+    }
+    .story-box { padding: 34px; }
+    .story-box h3 { font-size: 28px; line-height: 1.08; margin-bottom: 16px; letter-spacing: -.03em; }
+    .story-box p { color: var(--muted); }
+    .glass-pattern {
+      min-height: 320px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(99,205,218,.18), transparent),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.75) 0 1px, transparent 1px 42px),
+        linear-gradient(135deg, #dff7fb, #ffffff 45%, #eadfce);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-pattern::after {
+      content: "SKLO • HUŤ • KLID";
+      position: absolute; right: 28px; bottom: 22px;
+      color: rgba(23,32,38,.18); font-size: 42px; font-weight: 900; letter-spacing: -.05em;
+    }
+
+    .apartments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .apartment-card { overflow: hidden; }
+    .apartment-img { height: 220px; background: linear-gradient(135deg, rgba(99,205,218,.22), rgba(233,223,208,.52)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80') center/cover; }
+    .apartment-card:nth-child(2) .apartment-img { background-image: linear-gradient(135deg, rgba(99,205,218,.22), rgba(233,223,208,.52)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80'); }
+    .apartment-card:nth-child(3) .apartment-img { background-image: linear-gradient(135deg, rgba(99,205,218,.22), rgba(233,223,208,.52)), url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'); }
+    .apartment-content { padding: 24px; }
+    .apartment-content h3 { font-size: 25px; margin-bottom: 8px; }
+    .apartment-content p { color: var(--muted); margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 13px; padding: 7px 10px; border-radius: 999px; background: rgba(99,205,218,.13); color: var(--accent-dark); font-weight: 700; }
+
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .feature { padding: 22px; min-height: 142px; }
+    .feature .icon { font-size: 28px; margin-bottom: 14px; }
+    .feature strong { display: block; margin-bottom: 5px; }
+    .feature span { color: var(--muted); font-size: 14px; }
+
+    .gallery { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-auto-rows: 210px; gap: 16px; }
+    .gallery div {
+      border-radius: 26px; background-size: cover; background-position: center;
+      box-shadow: 0 12px 40px rgba(23,32,38,.08); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.8);
+    }
+    .gallery div:nth-child(1) { grid-row: span 2; background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80'); }
+    .gallery div:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80'); }
+    .gallery div:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80'); }
+    .gallery div:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80'); }
+    .gallery div:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=800&q=80'); }
+
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .contact-box { padding: 34px; }
+    .contact-box h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -.05em; margin-bottom: 18px; }
+    .contact-box p { color: var(--muted); margin-bottom: 22px; }
+    .contact-list { display: grid; gap: 12px; }
+    .contact-list a, .contact-list span { padding: 15px 16px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(23,32,38,.08); }
+
+    form { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%; border: 1px solid rgba(23,32,38,.10); background: rgba(255,255,255,.76);
+      border-radius: 18px; padding: 15px 16px; font: inherit; color: var(--dark); outline: none;
+    }
+    textarea { min-height: 138px; resize: vertical; }
+    button { cursor: pointer; border: 0; font: inherit; }
+
+    footer { padding: 34px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-grid, .story, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-card { min-height: 430px; }
+      .apartments { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+      .gallery div:nth-child(1) { grid-row: span 1; }
+      .section-head { display: block; }
+      .section-head h2 { margin-bottom: 14px; }
+    }
+
+    @media (max-width: 520px) {
+      .container, .nav { width: min(100% - 24px, 1160px); }
+      .hero { padding-top: 112px; }
+      h1 { font-size: 48px; }
+      .features { grid-template-columns: 1fr; }
+      .logo span { font-size: 14px; }
+      .nav-cta { padding: 9px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#top" class="logo"><span class="logo-mark"></span><span>Apartmány Na Huti</span></a>
+      <div class="nav-links">
+        <a href="#pribeh">Příběh</a>
+        <a href="#apartmany">Apartmány</a>
+        <a href="#vybaveni">Vybavení</a>
+        <a href="#galerie">Galerie</a>
+        <a class="nav-cta" href="#kontakt">Rezervace</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Rodinné ubytování v bývalé sklářské huti</div>
+          <h1>Historie skla. Moderní klid.</h1>
+          <p>Tři samostatné apartmány v přízemí místa, kde kdysi fungovala sklářská huť. Dnes pohodlné, čisté a stylové zázemí pro rodiny, páry i pracovní pobyty.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#kontakt">Rezervovat pobyt</a>
+            <a class="btn secondary" href="#apartmany">Prohlédnout apartmány</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Fotografie apartmánů">
+          <div class="floating">
+            <strong>3 samostatné byty</strong>
+            <span>Soukromí, vlastní zázemí a atmosféra místa s příběhem.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pribeh">
+      <div class="container story">
+        <div class="story-box">
+          <div class="eyebrow">Příběh místa</div>
+          <h3>Tam, kde se kdysi rodilo sklo, dnes vzniká klid.</h3>
+          <p>Prostory v přízemí bývalé sklářské hutě jsme proměnili na tři moderní apartmány. Design webu i atmosféra ubytování navazují na motiv skla: čistota, světlo, jednoduchost a jemné detaily.</p>
+        </div>
+        <div class="glass-pattern"></div>
+      </div>
+    </section>
+
+    <section id="apartmany">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vyberte si apartmán</h2>
+          <p>Každý byt je samostatný, přehledně vybavený a připravený pro pohodlný pobyt bez zbytečných komplikací.</p>
+        </div>
+        <div class="apartments">
+          <article class="apartment-card">
+            <div class="apartment-img"></div>
+            <div class="apartment-content">
+              <h3>Apartmán I</h3>
+              <p>Ideální pro pár nebo menší rodinu. Klidný prostor s vlastním zázemím.</p>
+              <div class="tags"><span class="tag">2–4 osoby</span><span class="tag">Kuchyň</span><span class="tag">Wi‑Fi</span></div>
+            </div>
+          </article>
+          <article class="apartment-card">
+            <div class="apartment-img"></div>
+            <div class="apartment-content">
+              <h3>Apartmán II</h3>
+              <p>Praktické řešení pro rodinný pobyt nebo delší návštěvu.</p>
+              <div class="tags"><span class="tag">2–5 osob</span><span class="tag">Koupelna</span><span class="tag">TV</span></div>
+            </div>
+          </article>
+          <article class="apartment-card">
+            <div class="apartment-img"></div>
+            <div class="apartment-content">
+              <h3>Apartmán III</h3>
+              <p>Největší apartmán pro větší rodinu nebo skupinu přátel.</p>
+              <div class="tags"><span class="tag">2–6 osob</span><span class="tag">Parkování</span><span class="tag">Soukromí</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vybaveni">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vybavení</h2>
+          <p>Jednoduché, čisté a funkční zázemí pro víkend, dovolenou i pracovní cestu.</p>
+        </div>
+        <div class="features">
+          <div class="feature"><div class="icon">⌂</div><strong>Samostatné byty</strong><span>Vlastní soukromí pro každý apartmán.</span></div>
+          <div class="feature"><div class="icon">☕</div><strong>Kuchyň</strong><span>Vybavení pro běžné vaření.</span></div>
+          <div class="feature"><div class="icon">◌</div><strong>Wi‑Fi</strong><span>Připojení pro práci i zábavu.</span></div>
+          <div class="feature"><div class="icon">P</div><strong>Parkování</strong><span>Pohodlné parkování u objektu.</span></div>
+          <div class="feature"><div class="icon">♢</div><strong>Motiv skla</strong><span>Jemné detaily odkazující na historii hutě.</span></div>
+          <div class="feature"><div class="icon">▣</div><strong>Koupelna</strong><span>Vlastní koupelna v každém bytě.</span></div>
+          <div class="feature"><div class="icon">◎</div><strong>Rodinné pobyty</strong><span>Vhodné pro rodiče s dětmi.</span></div>
+          <div class="feature"><div class="icon">→</div><strong>Snadný příjezd</strong><span>Bez složité organizace.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <div class="section-head">
+          <h2>Galerie</h2>
+          <p>Fotografie zatím slouží jako ilustrační. Stačí je později v HTML nahradit vlastními snímky domu a interiérů.</p>
+        </div>
+        <div class="gallery"><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container contact-wrap">
+        <div class="contact-box">
+          <div class="eyebrow">Rezervace</div>
+          <h2>Ozvěte se nám</h2>
+          <p>Napište nám termín, počet osob a o který apartmán máte zájem. Rádi vám potvrdíme dostupnost.</p>
+          <div class="contact-list">
+            <a href="tel:+420000000000">+420 000 000 000</a>
+            <a href="mailto:info@apartmanynahuti.cz">info@apartmanynahuti.cz</a>
+            <span>Doplňte adresu / obec</span>
+          </div>
+        </div>
+        <div class="contact-box">
+          <form action="mailto:info@apartmanynahuti.cz" method="post" enctype="text/plain">
+            <input type="text" name="jmeno" placeholder="Jméno" required />
+            <input type="email" name="email" placeholder="E-mail" required />
+            <input type="text" name="termin" placeholder="Termín pobytu" />
+            <textarea name="zprava" placeholder="Zpráva"></textarea>
+            <button class="btn primary" type="submit">Odeslat poptávku</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© Apartmány Na Huti</span>
+      <span>Historie sklářské hutě • moderní apartmány</span>
+    </div>
+  </footer>
+</body>
+</html>
